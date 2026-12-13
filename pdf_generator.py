@@ -136,9 +136,9 @@ def generate_pdf_file(date,
 
 # Save pdf file
     file_name = f"{date}_souldrone_{sanitize_place_name(place)}_setlist_{convert_setlist_duration_to_rounded_minutes(setlist_duration)}min.pdf"
+    os.makedirs(f"{location}/output",exist_ok=True)
     pdf.output(os.path.join(location,f"output/{file_name}"))
     return file_name
-
 
 
 
