@@ -62,31 +62,35 @@ def edit_song(number):
                 )
 
     elif request.method == "POST":
-        new_title = request.form["title"]
-        new_duration = request.form["duration"]
-        if not check_polish_character(new_title):
-            if check_duration_format(new_duration):
-                overwrite_song_title_and_duration(number,new_title,new_duration,songs)
-                save_songs_to_CSV(songs)
-                flash(f"Song {number} -  successfully updated in database!", "success")
-                return redirect("/songs")
+        action = request.form["action"]
+        if action == "update":
+            new_title = request.form["title"]
+            new_duration = request.form["duration"]
+            if not check_polish_character(new_title):
+                if check_duration_format(new_duration):
+                    overwrite_song_title_and_duration(number,new_title,new_duration,songs)
+                    save_songs_to_CSV(songs)
+                    flash(f"Song {number} -  successfully updated in database!", "success")
+                    return redirect("/songs")
+                else:
+                    return render_template(
+                            "edit_song.html", 
+                            error= "Invalid song duration format. Please, use mm:ss format.", 
+                            number = number, 
+                            title= new_title, 
+                            duration= new_duration
+                            )
             else:
                 return render_template(
                         "edit_song.html", 
-                        error= "Invalid song duration format. Please, use mm:ss format.", 
-                        number = number, 
-                        title= new_title, 
+                        error= "Please, use title w/o polish characters", 
+                        number = number,
+                        title = new_title, 
                         duration= new_duration
                         )
-        else:
-            return render_template(
-                    "edit_song.html", 
-                    error= "Please, use title w/o polish characters", 
-                    number = number,
-                    title = new_title, 
-                    duration= new_duration
-                    )
-
+        elif action == "cancel":
+            flash('Updating cancelled', "warning")
+            return redirect("/songs")
 @app.route("/home")
 @app.route("/")
 def home():

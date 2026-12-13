@@ -2,16 +2,21 @@
 
 {% block content %}
 
+<h1 class="section_header"> Edit existing song </h1>
 {% if error %}
     <p class="error">{{error}}</p>
 {% endif %}
 
 <form method="POST" action="/edit_song/{{number}}">
+
     <label> Song number <input type="text" name= "number" value= {{number}} readonly ></label>
     <label> Song title <input type="text" name= "title" value= {{title}}> </label>
     <label> Song duration <input type="text" name="duration" value= {{duration}}> </label>
-
-    <button type= "submit"> Update </button>
+    <div class="actions">
+        <button type="submit" name="action" value="cancel"> Cancel </button>
+        <button class="primary" type="submit" name="action" value="update"> Update </button>  
+    </div>
+    
 
 </form>
 

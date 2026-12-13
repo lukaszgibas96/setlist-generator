@@ -5,7 +5,7 @@
 <h1 class="section_header"> songs list </h1>
 <ul class="song_list">
     {%for row in songs %}
-    <li><span>{{row["number"]}}. {{row["title"]}} - {{row["duration"]}}</span> <a href="/edit_song/{{row['number']}}">Edit</a></li>
+    <li><span>{{row["number"]}}. {{row["title"]}} - {{row["duration"]}}</span> <div class="song_actions"><a href="/edit_song/{{row['number']}}">Edit</a> <a href="/remove/{{row['number']}}">Remove</a></div></li>
     {%endfor%}
 </ul>
 
