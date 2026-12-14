@@ -96,17 +96,6 @@ def edit_song(number):
 def home():
     return render_template("home.html")
 
-@app.route("/remove", methods= ["GET", "POST"])
-def remove_song():
-    songs = load_songs_from_csv()
-    if request.method == "GET":
-        return render_template("remove.html", remove_number="")
-    else:
-        number = request.form["remove_number"]
-        if song_number_exists(number,songs):
-            return redirect(f"/remove/{number}")
-        else:
-            return render_template("remove.html", error = f"Song {number} does not exist in database.")
 
 @app.route("/remove/<number>", methods=["GET","POST"])
 def confirm_remove_song(number):
@@ -114,7 +103,7 @@ def confirm_remove_song(number):
     song= find_song_row_by_number(number, songs)
     if not song:
             flash("Song does not exist in database.", "error")
-            return redirect("/remove")
+            return redirect("/songs")
     if request.method == "GET":
         return render_template("remove_confirm.html", number= number, title= song["title"])
     elif request.method == "POST":

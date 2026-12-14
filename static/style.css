@@ -78,6 +78,9 @@ a:hover {
     color: var(--accent);
     opacity: 1;
 }
+.menu .menu_main{
+    grid-column: 1/ span 2;
+}
 /* ========== generate home ========== */
 
 
