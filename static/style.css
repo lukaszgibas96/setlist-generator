@@ -330,3 +330,11 @@ button.primary{
     text-transform: uppercase;
     letter-spacing: 1px;
 }
+/* class for date */
+
+.date{
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    gap: 8px;
+    margin-top: 15px;
+}
