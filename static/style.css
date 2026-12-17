@@ -320,4 +320,13 @@ button.primary{
         line-height: 1.4;
 
     } 
-
+/* class for comments */
+.comment {
+    display: block;
+    margin-top: 0px;
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
